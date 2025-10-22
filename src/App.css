@@ -1,187 +1,152 @@
-.App {
+/* 🌌 Cosmic Ember Theme */
+
+body, .App {
   text-align: center;
-  background-color: #f0f0f0; /* Light background */
-  color: #333; /* Dark text for readability */
-  font-family: Arial, sans-serif;
   min-height: 100vh;
-  padding: 20px;
+  background: linear-gradient(135deg, #20002c, #5f0a87, #ff6a00);
+  background-size: 400% 400%;
+  animation: cosmicFlow 15s ease infinite;
+  color: #ffeedd;
+  font-family: 'Poppins', sans-serif;
+  padding: 50px 20px;
+  overflow-x: hidden;
+  position: relative;
 }
 
+@keyframes cosmicFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Titles */
 h1, h2 {
-  color: #222; /* Darker text for headers */
+  color: #ffcc66;
+  text-shadow: 0 0 12px rgba(255,204,102,0.8), 0 0 25px rgba(255,102,0,0.3);
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
 }
 
-form {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  margin-bottom: 20px;
-  max-width: 500px;
-  margin: auto;
+h1::after, h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, #ff6600, #ff33cc);
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(255,102,0,0.6);
 }
 
-form input, form textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
+/* Glass Cards */
+form, .campaign-card, .container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 0, 204, 0.3);
+  border-radius: 20px;
+  padding: 28px;
+  margin: 25px auto;
+  max-width: 620px;
+  box-shadow: 0 0 25px rgba(255,102,0,0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
 }
 
-form button {
-  background-color: #333;
+form:hover, .campaign-card:hover, .container:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 35px rgba(255,102,0,0.6);
+}
+
+/* Inputs */
+input[type="text"], input[type="number"], textarea {
+  width: calc(100% - 22px);
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid rgba(255, 0, 204, 0.5);
+  border-radius: 10px;
+  background-color: rgba(255,255,255,0.08);
+  color: #ffeedd;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: inset 0 0 6px rgba(255,102,0,0.1);
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff6600;
+  box-shadow: 0 0 12px rgba(255,102,0,0.5);
+}
+
+::placeholder {
+  color: #ffcc99;
+}
+
+/* Buttons */
+button, .action-button {
+  background: linear-gradient(90deg, #ff9900, #ff33cc, #ff6600);
+  background-size: 300%;
   color: #fff;
-  padding: 10px 20px;
+  padding: 14px 28px;
   border: none;
-  border-radius: 4px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  box-shadow: 0 0 15px rgba(255,102,0,0.4);
+  transition: background-position 0.6s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  margin: 10px 0;
+  position: relative;
 }
 
-form button:hover {
-  background-color: #555;
+button:hover, .action-button:hover {
+  background-position: 100% 0;
+  box-shadow: 0 0 25px rgba(255,102,0,0.7);
+  transform: scale(1.07);
 }
 
-h2 {
-  margin-top: 40px;
-  font-size: 1.5rem;
-  text-align: center;
-  color: #333;
-}
-
-.campaign-card {
-  background-color: #fff;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  margin: 10px auto;
-  max-width: 600px;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  text-align: left;
-}
-
+/* Campaign Cards */
 .campaign-card h3 {
-  color: #222;
+  color: #ffa366;
+  text-shadow: 0 0 6px rgba(255,166,102,0.6);
 }
 
 .campaign-card p {
-  color: #666;
-}
-
-.campaign-card input {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-.campaign-card button {
-  background-color: #333;
-  color: #fff;
-  padding: 10px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  margin: 5px 0;
-  transition: background-color 0.3s ease;
-}
-
-.campaign-card button:hover {
-  background-color: #555;
-}
-
-.no-campaigns {
-  color: #666;
-  text-align: center;
-  font-style: italic;
-}
-
-@media (max-width: 768px) {
-  .App {
-      padding: 10px;
-  }
-
-  form, .campaign-card {
-      max-width: 100%;
-  }
-}
-.App {
-  text-align: center;
-  background-color: #f0f0f0; /* Light background */
-  color: #333; /* Dark text for readability */
-  font-family: Arial, sans-serif;
-  padding: 20px;
-}
-
-h1, h2 {
-  color: #222;
-}
-
-.campaign-card {
-  background-color: #fff;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  margin: 10px auto;
-  max-width: 600px;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  text-align: left;
-}
-
-.campaign-card h3 {
-  color: #222;
-  margin-bottom: 8px;
-}
-
-.campaign-card p {
-  color: #666;
+  color: #ffeedd;
   line-height: 1.6;
-  margin: 5px 0;
 }
 
-.campaign-details {
-  font-size: 0.9rem;
-  color: #333;
-  background: #f9f9f9;
+/* Member List */
+.member-list {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.member-item {
+  background: rgba(0,0,0,0.2);
+  border-radius: 12px;
   padding: 10px;
-  border-radius: 6px;
   margin-bottom: 10px;
+  color: #ffeedd;
+  font-size: 0.95rem;
+  box-shadow: 0 0 8px rgba(255,102,0,0.2);
 }
 
-.campaign-details p {
-  margin: 4px 0;
-}
-
-.donation-input {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-.action-button {
-  background-color: #333;
-  color: #fff;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  margin: 5px 0;
-  transition: background-color 0.3s ease;
-}
-
-.action-button:hover {
-  background-color: #555;
-}
-
+/* Empty State */
 .no-campaigns {
-  color: #666;
+  color: #ffcc99;
   font-style: italic;
   text-align: center;
   padding: 10px;
 }
 
+/* Responsive */
+@media (max-width: 768px) {
+  body, .App {
+    padding: 25px;
+  }
+
+  form, .campaign-card, .container {
+    max-width: 100%;
+    padding: 20px;
+  }
+}
